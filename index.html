@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kodalplus — Rangpur Vada</title>
+<meta name="description" content="Kodalplus — premium DJ, sound & lighting for weddings, garba nights and events in Rangpur Vada.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050414">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kodalplus">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Teko:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #050414;
+    --night2: #0d0824;
+    --night3: #120b2e;
+    --pink: #ff2e9a;
+    --violet: #7a2ff2;
+    --blue: #2f8cff;
+    --gold: #ffd23c;
+    --cream: #fff6ea;
+    --cream-dim: #b8aecb;
+    --cyan: #29e0d6;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--night);
+    color:var(--cream);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ===== background ambience shared across page ===== */
+  .bg-glow{
+    position:fixed; inset:0;
+    z-index:-2;
+    background:
+      radial-gradient(ellipse 60% 40% at 12% 8%, rgba(255,46,154,0.20), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 92% 18%, rgba(41,224,214,0.14), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 85% 90%, rgba(47,140,255,0.18), transparent 55%),
+      linear-gradient(180deg, var(--night2), var(--night) 40%);
+  }
+  .grain{
+    position:fixed; inset:0; z-index:-1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+
+  /* ===== nav ===== */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    backdrop-filter: blur(14px);
+    background:rgba(5,4,20,0.55);
+    border-bottom:1px solid rgba(255,246,234,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold);
+  }
+  .logo span.accent{
+    background:linear-gradient(90deg, var(--gold), var(--pink));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .nav-links{ display:flex; gap:34px; font-family:'Teko', sans-serif; font-size:18px; letter-spacing:0.1em; text-transform:uppercase; font-weight:500; }
+  .nav-links a{ color:var(--cream-dim); transition:color 0.2s; }
+  .nav-links a:hover{ color:var(--gold); }
+  .nav-cta{
+    font-family:'Teko', sans-serif;
+    font-weight:600;
+    font-size:17px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:10px 24px;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--pink), var(--violet));
+    color:#050414;
+  }
+  .menu-btn{ display:none; background:none; border:none; color:var(--cream); font-size:26px; cursor:pointer; padding:4px 8px; }
+
+  .lang-switch{ position:relative; margin-left:18px; }
+  .lang-current{
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,246,234,0.06);
+    border:1px solid rgba(255,246,234,0.18);
+    color:var(--cream);
+    font-family:'Teko', sans-serif; font-weight:600; font-size:15px; letter-spacing:0.05em;
+    padding:7px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .lang-current:hover{ border-color:var(--gold); }
+  .lang-current .caret{ font-size:10px; transition:transform 0.2s; }
+  .lang-switch.open .lang-current .caret{ transform:rotate(180deg); }
+  .lang-dropdown{
+    display:none;
+    position:absolute;
+    top:calc(100% + 8px);
+    right:0;
+    min-width:120px;
+    background:#0d0b24;
+    border:1px solid rgba(255,246,234,0.15);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    z-index:200;
+  }
+  .lang-switch.open .lang-dropdown{ display:block; }
+  .lang-option{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    color:var(--cream-dim);
+    font-family:'Teko', sans-serif; font-weight:500; font-size:16px; letter-spacing:0.05em;
+    padding:11px 16px;
+    cursor:pointer;
+    transition:background 0.15s;
+  }
+  .lang-option:hover{ background:rgba(255,246,234,0.08); color:var(--cream); }
+  .lang-option.active{ color:var(--gold); }
+
+  /* Mobile dropdown menu (hidden by default, shown via .open) */
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    gap:0;
+    background:rgba(5,4,20,0.98);
+    border-bottom:1px solid rgba(255,246,234,0.1);
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{
+    padding:16px 24px;
+    font-family:'Teko', sans-serif; font-size:20px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--cream-dim);
+    border-top:1px solid rgba(255,246,234,0.06);
+  }
+  .mobile-menu a:active{ color:var(--gold); }
+
+  @media (max-width: 860px){
+    nav{ padding:14px 18px; }
+    .logo{ font-size:18px; gap:7px; }
+    .nav-cta{ padding:8px 16px; font-size:15px; }
+    .lang-switch{ margin-left:8px; }
+    .lang-current{ padding:6px 10px; font-size:13px; }
+  }
+  @media (max-width: 420px){
+    .nav-cta{ padding:7px 13px; font-size:13.5px; }
+    .logo{ font-size:16px; }
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .hero-scene{ position:absolute; inset:0; z-index:0; opacity:0.9; }
+  .hero-scene svg{ width:100%; height:100%; }
+
+  .hero-content{ position:relative; z-index:2; max-width:760px; }
+
+  .eyebrow-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid rgba(255,246,234,0.3);
+    padding:9px 22px;
+    border-radius:999px;
+    font-family:'Teko', sans-serif; font-size:15px; letter-spacing:0.2em; text-transform:uppercase;
+    margin-bottom:28px;
+    backdrop-filter: blur(4px);
+  }
+  .eyebrow-badge .dot{ width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); }
+
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(52px, 8.4vw, 108px);
+    line-height:0.92;
+    text-transform:uppercase;
+    background:linear-gradient(100deg, var(--gold), var(--pink) 50%, var(--violet) 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter: drop-shadow(0 8px 40px rgba(255,46,154,0.3));
+    margin-bottom:8px;
+  }
+
+  .hero-sub{
+    font-family:'Teko', sans-serif;
+    font-weight:500;
+    font-size:clamp(24px, 3.4vw, 36px);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:22px;
+  }
+  .hero-sub b{ color:var(--cyan); font-weight:600; }
+
+  .hero p{
+    font-size:17px;
+    color:var(--cream-dim);
+    line-height:1.7;
+    max-width:520px;
+    margin-bottom:36px;
+  }
+
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    font-family:'Teko', sans-serif; font-weight:600; font-size:19px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:16px 38px;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--pink), var(--violet));
+    color:#050414;
+    box-shadow:0 10px 34px rgba(255,46,154,0.4);
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-outline{
+    font-family:'Teko', sans-serif; font-weight:600; font-size:19px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:16px 38px;
+    border-radius:999px;
+    border:1px solid rgba(255,246,234,0.4);
+    color:var(--cream);
+  }
+
+  .hero-stats{
+    display:flex; gap:44px;
+    margin-top:60px;
+    padding-top:32px;
+    border-top:1px solid rgba(255,246,234,0.14);
+    max-width:520px;
+  }
+  .stat b{ font-family:'Anton', sans-serif; font-size:30px; color:var(--gold); display:block; }
+  .stat span{ font-size:13px; color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* ===== section shared ===== */
+  section{ position:relative; padding:120px 0; }
+  .section-tag{
+    font-family:'Teko', sans-serif; font-weight:600; font-size:16px; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(34px, 5vw, 56px);
+    text-transform:uppercase;
+    line-height:1.02;
+    max-width:640px;
+    margin-bottom:20px;
+  }
+  .section-desc{ color:var(--cream-dim); max-width:560px; font-size:16px; line-height:1.7; }
+  .section-head{ margin-bottom:64px; }
+
+  /* ===== services ===== */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .service-card{
+    background:linear-gradient(160deg, rgba(255,246,234,0.05), rgba(255,246,234,0.02));
+    border:1px solid rgba(255,246,234,0.1);
+    border-radius:20px;
+    padding:38px 30px;
+    transition:transform 0.25s, border-color 0.25s;
+  }
+  .service-card:hover{ transform:translateY(-6px); border-color:rgba(255,210,60,0.4); }
+  .service-num{ font-family:'Anton', sans-serif; font-size:15px; color:var(--pink); letter-spacing:0.1em; margin-bottom:22px; }
+  .service-icon{ width:44px; height:44px; margin-bottom:22px; }
+  .service-card h3{ font-family:'Teko', sans-serif; font-weight:600; font-size:26px; letter-spacing:0.03em; text-transform:uppercase; margin-bottom:12px; }
+  .service-card p{ font-size:14.5px; color:var(--cream-dim); line-height:1.65; }
+
+  /* ===== gallery ===== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:160px;
+    gap:14px;
+  }
+  .gallery-item{
+    border-radius:16px;
+    position:relative;
+    overflow:hidden;
+    display:flex; align-items:flex-end;
+    padding:16px;
+    font-family:'Teko', sans-serif;
+    font-size:15px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cream);
+  }
+  .gallery-item::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75));
+  }
+  .gallery-item span{ position:relative; z-index:1; }
+  .gallery-item.g1{ grid-column:span 2; grid-row:span 2; background:radial-gradient(circle at 30% 20%, rgba(255,46,154,0.5), var(--night3)); }
+  .gallery-item.g2{ background:radial-gradient(circle at 70% 30%, rgba(41,224,214,0.4), var(--night3)); }
+  .gallery-item.g3{ background:radial-gradient(circle at 40% 70%, rgba(122,47,242,0.45), var(--night3)); }
+  .gallery-item.g4{ background:radial-gradient(circle at 60% 40%, rgba(255,210,60,0.35), var(--night3)); }
+  .gallery-item.g5{ grid-column:span 2; background:radial-gradient(circle at 50% 50%, rgba(47,140,255,0.4), var(--night3)); }
+
+  .gallery-note{ margin-top:24px; font-size:14px; color:var(--cream-dim); }
+
+  /* ===== about ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-text p{ color:var(--cream-dim); font-size:16px; line-height:1.8; margin-bottom:18px; }
+  .owners-row{ display:flex; gap:20px; margin-top:32px; }
+  .owner-card{
+    flex:1;
+    background:linear-gradient(160deg, rgba(255,246,234,0.06), rgba(255,246,234,0.02));
+    border:1px solid rgba(255,246,234,0.1);
+    border-radius:18px;
+    padding:26px;
+    text-align:center;
+  }
+  .owner-avatar{
+    width:64px; height:64px; border-radius:50%;
+    margin:0 auto 14px;
+    background:linear-gradient(135deg, var(--pink), var(--violet));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton', sans-serif; font-size:22px; color:#050414;
+  }
+  .owner-card h4{ font-family:'Teko', sans-serif; font-weight:600; font-size:21px; letter-spacing:0.03em; margin-bottom:4px; }
+  .owner-card span{ font-size:12.5px; color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.08em; }
+
+  .about-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:24px;
+    background:radial-gradient(circle at 50% 40%, rgba(255,46,154,0.35), var(--night3) 70%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .about-visual svg{ width:70%; height:70%; }
+
+  /* ===== testimonials ===== */
+  .testi-track{
+    display:flex; gap:24px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:8px;
+  }
+  .testi-track::-webkit-scrollbar{ display:none; }
+  .testi-card{
+    min-width:340px;
+    background:linear-gradient(160deg, rgba(255,246,234,0.05), rgba(255,246,234,0.02));
+    border:1px solid rgba(255,246,234,0.1);
+    border-radius:20px;
+    padding:32px;
+  }
+  .testi-stars{ color:var(--gold); font-size:16px; letter-spacing:2px; margin-bottom:16px; }
+  .testi-card p{ font-size:15px; color:var(--cream-dim); line-height:1.7; margin-bottom:20px; font-style:italic; }
+  .testi-author{ font-family:'Teko', sans-serif; font-weight:600; font-size:17px; letter-spacing:0.04em; color:var(--cream); }
+  .testi-role{ font-size:12px; color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* ===== contact ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .contact-card{
+    background:linear-gradient(160deg, rgba(255,246,234,0.06), rgba(255,246,234,0.02));
+    border:1px solid rgba(255,246,234,0.12);
+    border-radius:24px;
+    padding:40px;
+  }
+  .field{ margin-bottom:20px; }
+  .field label{ display:block; font-family:'Teko', sans-serif; font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cream-dim); margin-bottom:8px; }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:rgba(255,246,234,0.04);
+    border:1px solid rgba(255,246,234,0.16);
+    border-radius:10px;
+    padding:13px 16px;
+    color:var(--cream);
+    font-family:'Poppins', sans-serif;
+    font-size:14.5px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--gold); }
+  .field select option{ color:#050414; background:#fff6ea; }
+  .field-row{ display:flex; gap:16px; }
+  .field-row .field{ flex:1; }
+  .submit-btn{
+    width:100%;
+    font-family:'Teko', sans-serif; font-weight:600; font-size:19px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:16px;
+    border-radius:12px;
+    border:none;
+    background:linear-gradient(90deg, var(--pink), var(--violet));
+    color:#050414;
+    cursor:pointer;
+    margin-top:6px;
+  }
+
+  .contact-info-list{ display:flex; flex-direction:column; gap:22px; margin-top:8px; }
+  .contact-info-item{ display:flex; gap:16px; align-items:flex-start; }
+  .contact-info-icon{
+    width:44px; height:44px; min-width:44px;
+    border-radius:12px;
+    background:rgba(255,210,60,0.12);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .contact-info-icon svg{ width:20px; height:20px; }
+  .contact-info-item h5{ font-family:'Teko', sans-serif; font-weight:600; font-size:17px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:3px; }
+  .contact-info-item p, .contact-info-item a{ font-size:14.5px; color:var(--cream-dim); line-height:1.6; }
+
+  .social-row{ display:flex; gap:14px; margin-top:28px; }
+  .social-btn{
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid rgba(255,246,234,0.25);
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color 0.2s;
+  }
+  .social-btn:hover{ border-color:var(--gold); }
+  .social-btn svg{ width:20px; height:20px; }
+
+  /* ===== footer ===== */
+  footer{
+    border-top:1px solid rgba(255,246,234,0.1);
+    padding:40px 0;
+    text-align:center;
+  }
+  footer p{ font-size:13.5px; color:var(--cream-dim); }
+  footer .foot-logo{ font-family:'Anton', sans-serif; font-size:18px; margin-bottom:10px; }
+
+  /* ===== responsive ===== */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .menu-btn{ display:block; }
+    .services-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2, 1fr); }
+    .gallery-item.g1{ grid-column:span 2; }
+    .gallery-item.g5{ grid-column:span 2; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .hero-stats{ gap:28px; }
+    .field-row{ flex-direction:column; gap:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="grain"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="accent">KODAL</span>&nbsp;PLUS</div>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#testimonials" data-i18n="nav_reviews">Reviews</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta" data-i18n="nav_book">Book Now</a>
+    <div class="lang-switch" id="lang-switch">
+      <button class="lang-current" id="lang-current-btn">
+        <span id="lang-current-label">EN</span><span class="caret">▼</span>
+      </button>
+      <div class="lang-dropdown">
+        <button class="lang-option active" data-lang="en" data-label="EN">English</button>
+        <button class="lang-option" data-lang="hi" data-label="हिं">हिंदी</button>
+        <button class="lang-option" data-lang="gu" data-label="ગુજ">ગુજરાતી</button>
+      </div>
+    </div>
+    <button class="menu-btn" id="menu-btn">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" data-i18n="nav_services">Services</a>
+    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#testimonials" data-i18n="nav_reviews">Reviews</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-scene">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffd23c" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#ffd23c" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff2e9a" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#ff2e9a" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2f8cff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#2f8cff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polygon points="750,0 650,800 850,800" fill="url(#b1)"/>
+      <polygon points="950,0 830,800 1070,800" fill="url(#b2)"/>
+      <polygon points="1150,0 1030,800 1200,800" fill="url(#b3)"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-content">
+    <div class="eyebrow-badge"><span class="dot"></span> <span data-i18n="hero_badge">Live Sound &amp; DJ · Rangpur Vada</span></div>
+    <h1>Kodal<br>Plus</h1>
+    <div class="hero-sub" data-i18n="hero_sub">Sound. Lights. <b>Energy.</b></div>
+    <p data-i18n="hero_p">Premium DJ, sound systems &amp; lighting for weddings, garba nights, and events that need the beat to hit right — every single time.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary" data-i18n="hero_btn1">Book Your Event →</a>
+      <a href="#gallery" class="btn-outline" data-i18n="hero_btn2">See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>250+</b><span data-i18n="stat1">Events Done</span></div>
+      <div class="stat"><b>50+</b><span data-i18n="stat2">Weddings</span></div>
+      <div class="stat"><b>2</b><span data-i18n="stat3">Founders, 1 Vision</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag" data-i18n="services_tag">What We Do</div>
+      <h2 class="section-title" data-i18n="services_title">Sound &amp; lighting for every kind of night</h2>
+      <p class="section-desc" data-i18n="services_desc">From intimate sangeet nights to full-scale garba grounds — we bring the setup that fits your event.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#ffd23c" stroke-width="1.6"/><circle cx="22" cy="22" r="10" stroke="#ff2e9a" stroke-width="1.6"/><circle cx="22" cy="22" r="3" fill="#29e0d6"/></svg>
+        <h3 data-i18n="svc1_title">Wedding DJ</h3>
+        <p data-i18n="svc1_desc">Sangeet, baraat, reception — curated playlists and seamless transitions that keep every generation on the floor.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none"><path d="M8 34 L16 14 L24 34" stroke="#ff2e9a" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 34 L30 10 L38 34" stroke="#29e0d6" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h3 data-i18n="svc2_title">Garba &amp; Events</h3>
+        <p data-i18n="svc2_desc">High-energy garba nights with powerful sound coverage built for big open grounds and dancing crowds.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <svg class="service-icon" viewBox="0 0 44 44" fill="none"><rect x="6" y="16" width="10" height="18" rx="2" stroke="#ffd23c" stroke-width="1.6"/><rect x="28" y="10" width="10" height="24" rx="2" stroke="#7a2ff2" stroke-width="1.6"/><circle cx="11" cy="21" r="2" fill="#ffd23c"/><circle cx="33" cy="17" r="2" fill="#7a2ff2"/></svg>
+        <h3 data-i18n="svc3_title">Sound &amp; Light Setup</h3>
+        <p data-i18n="svc3_desc">Line-array sound systems, LED walls, moving-head lighting and stage design for any scale of event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag" data-i18n="gallery_tag">Our Work</div>
+      <h2 class="section-title" data-i18n="gallery_title">Nights we've lit up</h2>
+      <p class="section-desc" data-i18n="gallery_desc">A look at recent weddings, garba grounds, and events. Full reels are on our Instagram &amp; YouTube.</p>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item g1"><span>Loading photos…</span></div>
+    </div>
+    <p class="gallery-note" data-i18n="gallery_note">Photos are uploaded by our team via a simple upload form and appear here automatically.</p>
+    <script>
+      // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (same one used for the contact form):
+      // IMPORTANT: If you're using the new Code.gs + upload.html backend, replace this URL
+      // with the Web App URL you get after deploying Code.gs (see setup steps inside that file).
+      var GALLERY_API_URL = "https://script.google.com/macros/s/AKfycbx79I5D26JsuhlllqB6Q8eIBBUHRvJ_Ye5E8-m2ChVzCEEvNwdTiqTnJPMakbVjsFQT-Q/exec";
+
+      fetch(GALLERY_API_URL)
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          var grid = document.getElementById('gallery-grid');
+          if (!data.images || data.images.length === 0) {
+            grid.innerHTML = '<div class="gallery-item g1"><span>No photos uploaded yet</span></div>';
+            return;
+          }
+          grid.innerHTML = '';
+          data.images.forEach(function(url, i){
+            var div = document.createElement('div');
+            div.className = 'gallery-item g' + ((i % 5) + 1);
+            var thumbUrl = url.replace('uc?export=view&id=', 'thumbnail?sz=w1000&id=');
+            div.style.backgroundImage = "url('" + thumbUrl + "')";
+            div.style.backgroundSize = 'cover';
+            div.style.backgroundPosition = 'center';
+            grid.appendChild(div);
+          });
+        })
+        .catch(function(){
+          document.getElementById('gallery-grid').innerHTML =
+            '<div class="gallery-item g1"><span>Could not load photos</span></div>';
+        });
+    </script>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="section-tag" data-i18n="about_tag">Who We Are</div>
+      <h2 class="section-title" style="margin-bottom:20px;" data-i18n="about_title">Built in Rangpur Vada, trusted across every event</h2>
+      <p data-i18n="about_p1">Kodalplus started with one simple goal — make sure the sound and lighting never let an event down. Today, Kodalplus is the name people in and around Rangpur Vada call for weddings, garba nights, and everything in between.</p>
+      <p data-i18n="about_p2">We handle everything ourselves — setup, sound engineering, lighting design, and the mix on the night — so you get one team, fully accountable, start to finish.</p>
+
+      <div class="owners-row">
+        <div class="owner-card">
+          <div class="owner-avatar">AG</div>
+          <h4>Arjun Gohel</h4>
+          <span data-i18n="cofounder">Co-Founder</span>
+        </div>
+        <div class="owner-card">
+          <div class="owner-avatar">KG</div>
+          <h4>Karan Gohel</h4>
+          <span data-i18n="cofounder">Co-Founder</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="30" stroke="#ffd23c" stroke-width="1.4" opacity="0.9"/>
+        <circle cx="100" cy="100" r="55" stroke="#ff2e9a" stroke-width="1.4" opacity="0.7"/>
+        <circle cx="100" cy="100" r="80" stroke="#29e0d6" stroke-width="1.2" opacity="0.5"/>
+        <circle cx="100" cy="100" r="14" fill="#fff6ea"/>
+        <circle cx="100" cy="100" r="5" fill="#050414"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag" data-i18n="testi_tag">Kind Words</div>
+      <h2 class="section-title" data-i18n="testi_title">What clients say</h2>
+    </div>
+
+    <div class="testi-track">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p data-i18n="testi1_text">"The sound quality and lighting made our sangeet unforgettable. Everyone was on the floor the whole night."</p>
+        <div class="testi-author" data-i18n="testi1_author">Family Wedding</div>
+        <div class="testi-role" data-i18n="testi1_role">Rangpur Vada</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p data-i18n="testi2_text">"Handled our garba ground setup perfectly — sound reached every corner without any distortion."</p>
+        <div class="testi-author" data-i18n="testi2_author">Garba Committee</div>
+        <div class="testi-role" data-i18n="testi2_role">Navratri Event</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p data-i18n="testi3_text">"Professional, on time, and the energy they bring to the mix is unmatched. Highly recommend Kodalplus."</p>
+        <div class="testi-author" data-i18n="testi3_author">Corporate Client</div>
+        <div class="testi-role" data-i18n="testi3_role">Annual Event</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag" data-i18n="contact_tag">Get In Touch</div>
+      <h2 class="section-title" data-i18n="contact_title">Let's book your event</h2>
+      <p class="section-desc" data-i18n="contact_desc">Send us your event details and we'll get back to you with availability and pricing.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <form id="booking-form">
+          <div class="field">
+            <label data-i18n="lbl_name">Full Name</label>
+            <input type="text" id="field-name" placeholder="Your name" data-i18n-ph="ph_name" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label data-i18n="lbl_phone">Phone</label>
+              <input type="tel" id="field-phone" placeholder="Your phone number" data-i18n-ph="ph_phone" required>
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_date">Event Date</label>
+              <input type="date" id="field-date" required>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_type">Event Type</label>
+            <select id="field-type">
+              <option data-i18n="opt_wedding">Wedding</option>
+              <option data-i18n="opt_garba">Garba / Navratri</option>
+              <option data-i18n="opt_corporate">Corporate Event</option>
+              <option data-i18n="opt_other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_message">Message</label>
+            <textarea rows="4" id="field-message" placeholder="Tell us about your event — location, guest count, etc." data-i18n-ph="ph_message"></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn" data-i18n="btn_send">Send Booking Request</button>
+        </form>
+        <script>
+          // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+          var SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx79I5D26JsuhlllqB6Q8eIBBUHRvJ_Ye5E8-m2ChVzCEEvNwdTiqTnJPMakbVjsFQT-Q/exec";
+
+          document.getElementById('booking-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            var btn = document.getElementById('submit-btn');
+            var originalText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            var payload = {
+              name: document.getElementById('field-name').value,
+              phone: document.getElementById('field-phone').value,
+              eventDate: document.getElementById('field-date').value,
+              eventType: document.getElementById('field-type').value,
+              message: document.getElementById('field-message').value
+            };
+
+            fetch(SHEET_WEBHOOK_URL, {
+              method: 'POST',
+              body: JSON.stringify(payload)
+            })
+            .then(function(){
+              alert('Thanks! We will contact you shortly.');
+              document.getElementById('booking-form').reset();
+            })
+            .catch(function(){
+              alert('Something went wrong. Please call or WhatsApp us directly.');
+            })
+            .finally(function(){
+              btn.textContent = originalText;
+              btn.disabled = false;
+            });
+          });
+        </script>
+      </div>
+
+      <div>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5C4 4 5 3 6 3H9L11 8L8.5 9.5C9.5 12 12 14.5 14.5 15.5L16 13L21 15V18C21 19 20 20 19 20C11 20 4 13 4 5Z" stroke="#ffd23c" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <div>
+              <h5 data-i18n="ci_call">Call / WhatsApp</h5>
+              <p><a href="tel:6354619003">6354619003</a> &nbsp;·&nbsp; <a href="tel:8320706270">8320706270</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6L12 13L20 6" stroke="#ffd23c" stroke-width="1.5"/><rect x="3" y="5" width="18" height="14" rx="2" stroke="#ffd23c" stroke-width="1.5"/></svg></div>
+            <div>
+              <h5 data-i18n="ci_follow">Follow Us</h5>
+              <p>Instagram &amp; YouTube: @khodal_plus_rangpurvara</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 5 14.5 5 9.5C5 5.9 8 3 12 3C16 3 19 5.9 19 9.5C19 14.5 12 21 12 21Z" stroke="#ffd23c" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" stroke="#ffd23c" stroke-width="1.5"/></svg></div>
+            <div>
+              <h5 data-i18n="ci_location">Location</h5>
+              <p data-i18n="ci_location_val">Kodalplus, Rangpur Vada</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a class="social-btn" href="https://instagram.com/khodal_plus_rangpurvara" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff6ea" stroke-width="1.6"/><circle cx="12" cy="12" r="4.3" stroke="#fff6ea" stroke-width="1.6"/><circle cx="17.6" cy="6.4" r="1.1" fill="#fff6ea"/></svg>
+          </a>
+          <a class="social-btn" href="https://youtube.com/@khodal_plus_rangpurvara" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="1.5" y="5.5" width="21" height="13" rx="4" stroke="#fff6ea" stroke-width="1.6"/><path d="M10 9.3L15 12L10 14.7V9.3Z" fill="#fff6ea"/></svg>
+          </a>
+          <a class="social-btn" href="tel:6354619003">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5C4 4 5 3 6 3H9L11 8L8.5 9.5C9.5 12 12 14.5 14.5 15.5L16 13L21 15V18C21 19 20 20 19 20C11 20 4 13 4 5Z" stroke="#fff6ea" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">KODALPLUS</div>
+    <p data-i18n="footer_text">© 2026 Kodalplus — Rangpur Vada. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  var translations = {
+    en: {
+      nav_services: "Services", nav_gallery: "Gallery", nav_about: "About", nav_reviews: "Reviews", nav_contact: "Contact", nav_book: "Book Now",
+      hero_badge: "Live Sound &amp; DJ · Rangpur Vada",
+      hero_sub: "Sound. Lights. <b>Energy.</b>",
+      hero_p: "Premium DJ, sound systems &amp; lighting for weddings, garba nights, and events that need the beat to hit right — every single time.",
+      hero_btn1: "Book Your Event →", hero_btn2: "See Our Work",
+      stat1: "Events Done", stat2: "Weddings", stat3: "Founders, 1 Vision",
+      services_tag: "What We Do", services_title: "Sound &amp; lighting for every kind of night",
+      services_desc: "From intimate sangeet nights to full-scale garba grounds — we bring the setup that fits your event.",
+      svc1_title: "Wedding DJ", svc1_desc: "Sangeet, baraat, reception — curated playlists and seamless transitions that keep every generation on the floor.",
+      svc2_title: "Garba &amp; Events", svc2_desc: "High-energy garba nights with powerful sound coverage built for big open grounds and dancing crowds.",
+      svc3_title: "Sound &amp; Light Setup", svc3_desc: "Line-array sound systems, LED walls, moving-head lighting and stage design for any scale of event.",
+      gallery_tag: "Our Work", gallery_title: "Nights we&#39;ve lit up",
+      gallery_desc: "A look at recent weddings, garba grounds, and events. Full reels are on our Instagram &amp; YouTube.",
+      gallery_note: "Photos are uploaded by our team via a simple upload form and appear here automatically.",
+      about_tag: "Who We Are", about_title: "Built in Rangpur Vada, trusted across every event",
+      about_p1: "Kodalplus started with one simple goal — make sure the sound and lighting never let an event down. Today, Kodalplus is the name people in and around Rangpur Vada call for weddings, garba nights, and everything in between.",
+      about_p2: "We handle everything ourselves — setup, sound engineering, lighting design, and the mix on the night — so you get one team, fully accountable, start to finish.",
+      cofounder: "Co-Founder",
+      testi_tag: "Kind Words", testi_title: "What clients say",
+      testi1_text: "\"The sound quality and lighting made our sangeet unforgettable. Everyone was on the floor the whole night.\"",
+      testi1_author: "Family Wedding", testi1_role: "Rangpur Vada",
+      testi2_text: "\"Handled our garba ground setup perfectly — sound reached every corner without any distortion.\"",
+      testi2_author: "Garba Committee", testi2_role: "Navratri Event",
+      testi3_text: "\"Professional, on time, and the energy they bring to the mix is unmatched. Highly recommend Kodalplus.\"",
+      testi3_author: "Corporate Client", testi3_role: "Annual Event",
+      contact_tag: "Get In Touch", contact_title: "Let&#39;s book your event",
+      contact_desc: "Send us your event details and we&#39;ll get back to you with availability and pricing.",
+      lbl_name: "Full Name", ph_name: "Your name",
+      lbl_phone: "Phone", ph_phone: "Your phone number",
+      lbl_date: "Event Date", lbl_type: "Event Type",
+      opt_wedding: "Wedding", opt_garba: "Garba / Navratri", opt_corporate: "Corporate Event", opt_other: "Other",
+      lbl_message: "Message", ph_message: "Tell us about your event — location, guest count, etc.",
+      btn_send: "Send Booking Request",
+      ci_call: "Call / WhatsApp", ci_follow: "Follow Us", ci_location: "Location", ci_location_val: "Kodalplus, Rangpur Vada",
+      footer_text: "© 2026 Kodalplus — Rangpur Vada. All rights reserved."
+    },
+    hi: {
+      nav_services: "सेवाएं", nav_gallery: "गैलरी", nav_about: "हमारे बारे में", nav_reviews: "समीक्षाएं", nav_contact: "संपर्क करें", nav_book: "बुक करें",
+      hero_badge: "लाइव साउंड और डीजे · रंगपुर वाड़ा",
+      hero_sub: "साउंड। लाइट्स। <b>एनर्जी।</b>",
+      hero_p: "शादियों, गरबा रातों और उन इवेंट्स के लिए प्रीमियम डीजे, साउंड सिस्टम और लाइटिंग — जहां हर बार बीट सही जगह लगनी चाहिए।",
+      hero_btn1: "अपना इवेंट बुक करें →", hero_btn2: "हमारा काम देखें",
+      stat1: "इवेंट्स पूरे किए", stat2: "शादियां", stat3: "2 फाउंडर्स, 1 विज़न",
+      services_tag: "हम क्या करते हैं", services_title: "हर तरह की रात के लिए साउंड और लाइटिंग",
+      services_desc: "छोटी संगीत रातों से लेकर बड़े गरबा ग्राउंड तक — हम आपके इवेंट के हिसाब से सेटअप लाते हैं।",
+      svc1_title: "वेडिंग डीजे", svc1_desc: "संगीत, बारात, रिसेप्शन — बेहतरीन प्लेलिस्ट और स्मूद ट्रांज़िशन जो हर उम्र के लोगों को डांस फ्लोर पर रखें।",
+      svc2_title: "गरबा और इवेंट्स", svc2_desc: "बड़े खुले मैदानों और डांसिंग भीड़ के लिए दमदार साउंड कवरेज के साथ हाई-एनर्जी गरबा नाइट्स।",
+      svc3_title: "साउंड और लाइट सेटअप", svc3_desc: "किसी भी स्तर के इवेंट के लिए लाइन-एरे साउंड सिस्टम, एलईडी वॉल, मूविंग-हेड लाइटिंग और स्टेज डिज़ाइन।",
+      gallery_tag: "हमारा काम", gallery_title: "वो रातें जो हमने रोशन कीं",
+      gallery_desc: "हाल की शादियों, गरबा ग्राउंड्स और इवेंट्स की झलक। पूरी रील्स हमारे इंस्टाग्राम और यूट्यूब पर हैं।",
+      gallery_note: "फ़ोटो हमारी टीम द्वारा एक आसान अपलोड फॉर्म से डाली जाती हैं और यहां अपने आप दिखने लगती हैं।",
+      about_tag: "हम कौन हैं", about_title: "रंगपुर वाड़ा में बना, हर इवेंट में भरोसेमंद",
+      about_p1: "खोडलराज साउंड की शुरुआत एक सीधे लक्ष्य के साथ हुई — साउंड और लाइटिंग कभी किसी इवेंट को निराश न करें। आज, KS डीजे वो नाम है जिसे रंगपुर वाड़ा के आस-पास के लोग शादियों, गरबा रातों और हर मौके के लिए बुलाते हैं।",
+      about_p2: "हम सब कुछ खुद संभालते हैं — सेटअप, साउंड इंजीनियरिंग, लाइटिंग डिज़ाइन, और रात की मिक्स — ताकि आपको शुरू से अंत तक एक जवाबदेह टीम मिले।",
+      cofounder: "सह-संस्थापक",
+      testi_tag: "प्यारे शब्द", testi_title: "क्लाइंट्स क्या कहते हैं",
+      testi1_text: "\"साउंड क्वालिटी और लाइटिंग ने हमारे संगीत को यादगार बना दिया। पूरी रात सब डांस फ्लोर पर थे।\"",
+      testi1_author: "पारिवारिक शादी", testi1_role: "रंगपुर वाड़ा",
+      testi2_text: "\"हमारे गरबा ग्राउंड का सेटअप बिल्कुल सही तरीके से संभाला — साउंड बिना किसी डिस्टॉर्शन के हर कोने तक पहुंचा।\"",
+      testi2_author: "गरबा कमेटी", testi2_role: "नवरात्रि इवेंट",
+      testi3_text: "\"प्रोफेशनल, समय के पाबंद, और मिक्स में जो एनर्जी वो लाते हैं वो बेजोड़ है। KS डीजे की पूरी सिफारिश करता हूं।\"",
+      testi3_author: "कॉर्पोरेट क्लाइंट", testi3_role: "वार्षिक इवेंट",
+      contact_tag: "संपर्क करें", contact_title: "अपना इवेंट बुक करें",
+      contact_desc: "हमें अपने इवेंट की जानकारी भेजें और हम उपलब्धता व कीमत के साथ आपसे संपर्क करेंगे।",
+      lbl_name: "पूरा नाम", ph_name: "आपका नाम",
+      lbl_phone: "फोन", ph_phone: "आपका फोन नंबर",
+      lbl_date: "इवेंट की तारीख", lbl_type: "इवेंट का प्रकार",
+      opt_wedding: "शादी", opt_garba: "गरबा / नवरात्रि", opt_corporate: "कॉर्पोरेट इवेंट", opt_other: "अन्य",
+      lbl_message: "संदेश", ph_message: "अपने इवेंट के बारे में बताएं — जगह, मेहमानों की संख्या, आदि।",
+      btn_send: "बुकिंग रिक्वेस्ट भेजें",
+      ci_call: "कॉल / व्हाट्सएप", ci_follow: "हमें फॉलो करें", ci_location: "स्थान", ci_location_val: "खोडलराज साउंड, रंगपुर वाड़ा",
+      footer_text: "© 2026 खोडलराज साउंड / KS डीजे — रंगपुर वाड़ा। सर्वाधिकार सुरक्षित।"
+    },
+    gu: {
+      nav_services: "સેવાઓ", nav_gallery: "ગેલેરી", nav_about: "અમારા વિશે", nav_reviews: "સમીક્ષાઓ", nav_contact: "સંપર્ક કરો", nav_book: "બુક કરો",
+      hero_badge: "લાઈવ સાઉન્ડ અને ડીજે · રંગપુર વાડા",
+      hero_sub: "સાઉન્ડ. લાઈટ્સ. <b>એનર્જી.</b>",
+      hero_p: "લગ્નો, ગરબા રાત્રિઓ અને એવા ઈવેન્ટ્સ માટે પ્રીમિયમ ડીજે, સાઉન્ડ સિસ્ટમ અને લાઇટિંગ — જ્યાં દરેક વખતે બીટ બરાબર જગ્યાએ વાગવો જોઈએ.",
+      hero_btn1: "તમારો ઈવેન્ટ બુક કરો →", hero_btn2: "અમારું કામ જુઓ",
+      stat1: "ઈવેન્ટ્સ પૂરા કર્યા", stat2: "લગ્નો", stat3: "2 ફાઉન્ડર્સ, 1 વિઝન",
+      services_tag: "અમે શું કરીએ છીએ", services_title: "દરેક પ્રકારની રાત માટે સાઉન્ડ અને લાઇટિંગ",
+      services_desc: "નાની સંગીત રાત્રિઓથી લઈને મોટા ગરબા ગ્રાઉન્ડ સુધી — અમે તમારા ઈવેન્ટ પ્રમાણે સેટઅપ લાવીએ છીએ.",
+      svc1_title: "વેડિંગ ડીજે", svc1_desc: "સંગીત, બારાત, રિસેપ્શન — શ્રેષ્ઠ પ્લેલિસ્ટ અને સ્મૂધ ટ્રાન્ઝિશન જે દરેક પેઢીને ડાન્સ ફ્લોર પર રાખે.",
+      svc2_title: "ગરબા અને ઈવેન્ટ્સ", svc2_desc: "મોટા ખુલ્લા મેદાનો અને નાચતી ભીડ માટે શક્તિશાળી સાઉન્ડ કવરેજ સાથે હાઈ-એનર્જી ગરબા રાત્રિઓ.",
+      svc3_title: "સાઉન્ડ અને લાઇટ સેટઅપ", svc3_desc: "કોઈપણ સ્તરના ઈવેન્ટ માટે લાઇન-એરે સાઉન્ડ સિસ્ટમ, LED વોલ, મૂવિંગ-હેડ લાઇટિંગ અને સ્ટેજ ડિઝાઇન.",
+      gallery_tag: "અમારું કામ", gallery_title: "એ રાત્રિઓ જે અમે રોશન કરી",
+      gallery_desc: "તાજેતરના લગ્નો, ગરબા ગ્રાઉન્ડ્સ અને ઈવેન્ટ્સની ઝલક. સંપૂર્ણ રીલ્સ અમારા ઇન્સ્ટાગ્રામ અને યુટ્યુબ પર છે.",
+      gallery_note: "ફોટા અમારી ટીમ દ્વારા સરળ અપલોડ ફોર્મ થકી મુકાય છે અને અહીં આપોઆપ દેખાય છે.",
+      about_tag: "અમે કોણ છીએ", about_title: "રંગપુર વાડામાં બનેલું, દરેક ઈવેન્ટમાં વિશ્વસનીય",
+      about_p1: "ખોડલરાજ સાઉન્ડની શરૂઆત એક સીધા લક્ષ્ય સાથે થઈ — સાઉન્ડ અને લાઇટિંગ ક્યારેય કોઈ ઈવેન્ટને નિરાશ ન કરે. આજે, KS ડીજે એ નામ છે જેને રંગપુર વાડાની આસપાસના લોકો લગ્નો, ગરબા રાત્રિઓ અને દરેક પ્રસંગ માટે બોલાવે છે.",
+      about_p2: "અમે બધું જાતે સંભાળીએ છીએ — સેટઅપ, સાઉન્ડ એન્જિનિયરિંગ, લાઇટિંગ ડિઝાઇન, અને રાત્રિની મિક્સ — જેથી તમને શરૂઆતથી અંત સુધી એક જવાબદાર ટીમ મળે.",
+      cofounder: "સહ-સ્થાપક",
+      testi_tag: "પ્રેમાળ શબ્દો", testi_title: "ક્લાયન્ટ્સ શું કહે છે",
+      testi1_text: "\"સાઉન્ડ ક્વોલિટી અને લાઇટિંગે અમારા સંગીતને યાદગાર બનાવ્યું. આખી રાત બધા ડાન્સ ફ્લોર પર હતા.\"",
+      testi1_author: "કૌટુંબિક લગ્ન", testi1_role: "રંગપુર વાડા",
+      testi2_text: "\"અમારા ગરબા ગ્રાઉન્ડનું સેટઅપ સંપૂર્ણ રીતે સંભાળ્યું — સાઉન્ડ કોઈપણ ડિસ્ટોર્શન વગર દરેક ખૂણા સુધી પહોંચ્યો.\"",
+      testi2_author: "ગરબા સમિતિ", testi2_role: "નવરાત્રિ ઈવેન્ટ",
+      testi3_text: "\"પ્રોફેશનલ, સમયસર, અને મિક્સમાં જે એનર્જી લાવે છે તે અજોડ છે. KS ડીજેની ખૂબ ભલામણ કરું છું.\"",
+      testi3_author: "કોર્પોરેટ ક્લાયન્ટ", testi3_role: "વાર્ષિક ઈવેન્ટ",
+      contact_tag: "સંપર્કમાં રહો", contact_title: "તમારો ઈવેન્ટ બુક કરો",
+      contact_desc: "અમને તમારા ઈવેન્ટની વિગતો મોકલો અને અમે ઉપલબ્ધતા અને કિંમત સાથે તમારો સંપર્ક કરીશું.",
+      lbl_name: "પૂરું નામ", ph_name: "તમારું નામ",
+      lbl_phone: "ફોન", ph_phone: "તમારો ફોન નંબર",
+      lbl_date: "ઈવેન્ટની તારીખ", lbl_type: "ઈવેન્ટનો પ્રકાર",
+      opt_wedding: "લગ્ન", opt_garba: "ગરબા / નવરાત્રિ", opt_corporate: "કોર્પોરેટ ઈવેન્ટ", opt_other: "અન્ય",
+      lbl_message: "સંદેશ", ph_message: "તમારા ઈવેન્ટ વિશે જણાવો — સ્થળ, મહેમાનોની સંખ્યા, વગેરે.",
+      btn_send: "બુકિંગ રિક્વેસ્ટ મોકલો",
+      ci_call: "કૉલ / વોટ્સએપ", ci_follow: "અમને ફોલો કરો", ci_location: "સ્થાન", ci_location_val: "ખોડલરાજ સાઉન્ડ, રંગપુર વાડા",
+      footer_text: "© 2026 ખોડલરાજ સાઉન્ડ / KS ડીજે — રંગપુર વાડા. બધા હકો સુરક્ષિત."
+    }
+  };
+
+  function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-ph');
+      if (translations[lang][key] !== undefined) {
+        el.setAttribute('placeholder', translations[lang][key]);
+      }
+    });
+    document.querySelectorAll('.lang-option').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    var currentLabel = document.getElementById('lang-current-label');
+    var activeOpt = document.querySelector('.lang-option[data-lang="' + lang + '"]');
+    if (currentLabel && activeOpt) {
+      currentLabel.textContent = activeOpt.getAttribute('data-label');
+    }
+    document.documentElement.setAttribute('lang', lang);
+  }
+
+  var langSwitch = document.getElementById('lang-switch');
+  var langCurrentBtn = document.getElementById('lang-current-btn');
+  if (langSwitch && langCurrentBtn) {
+    langCurrentBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      langSwitch.classList.toggle('open');
+    });
+    document.querySelectorAll('.lang-option').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        applyLanguage(btn.getAttribute('data-lang'));
+        langSwitch.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!langSwitch.contains(e.target)) {
+        langSwitch.classList.remove('open');
+      }
+    });
+  }
+
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function(){
+      mobileMenu.classList.toggle('open');
+      menuBtn.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        mobileMenu.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+  }
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('service-worker.js').catch(function(){});
+    });
+  }
+</script>
+
+</body>
+</html>
